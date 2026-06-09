@@ -3,22 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>수학 교류전 | IASA vs SASA</title>
+  <title>제5회 과학예술영재학교 수학교류전</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --iasa: #60a5fa;
+      --sasa: #f472b6;
+      --accent: #a78bfa;
+      --gold: #fbbf24;
+      --bg: #0a0a0f;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.1);
     }
 
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #0a0a0f;
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
       color: #fff;
       overflow-x: hidden;
     }
 
-    /* Hero */
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-weight: 900; font-size: 0.95rem; color: var(--accent); letter-spacing: 0.06em; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -26,88 +50,85 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a0f 70%);
+      background: radial-gradient(ellipse at 50% 40%, #1a1a3e 0%, #0a0a0f 65%);
       position: relative;
-      padding: 2rem;
+      padding: 7rem 2rem 4rem;
     }
-
     .hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
     }
-
-    .badge {
-      background: linear-gradient(135deg, #ff6b35, #f7c59f);
-      color: #0a0a0f;
-      font-size: 0.85rem;
+    .hero-badge {
+      position: relative;
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      color: #fff;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 0.4rem 1.2rem;
       border-radius: 999px;
       margin-bottom: 1.5rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
-
+    .hero-subtitle {
+      position: relative;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.6rem;
+    }
     .hero h1 {
-      font-size: clamp(2.5rem, 8vw, 6rem);
+      position: relative;
+      font-size: clamp(2rem, 6.5vw, 5rem);
       font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 1rem;
+      line-height: 1.12;
+      margin-bottom: 0.5rem;
       background: linear-gradient(135deg, #fff 30%, #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .hero-edition {
+      position: relative;
+      font-size: clamp(0.9rem, 2.2vw, 1.2rem);
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      margin-bottom: 2.8rem;
+    }
 
     .vs-section {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 2rem;
-      margin: 2.5rem 0;
+      gap: 2.5rem;
+      margin-bottom: 2.8rem;
       flex-wrap: wrap;
       justify-content: center;
     }
+    .team { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+    .team-name { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 900; letter-spacing: 0.04em; }
+    .team-sub { font-size: 0.78rem; opacity: 0.45; letter-spacing: 0.06em; }
+    .iasa .team-name { color: var(--iasa); text-shadow: 0 0 50px #60a5fa33; }
+    .sasa .team-name { color: var(--sasa); text-shadow: 0 0 50px #f472b633; }
+    .vs-badge { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: var(--gold); text-shadow: 0 0 30px #fbbf2455; }
 
-    .team {
+    .hero-meta {
+      position: relative;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
     }
-
-    .team-name {
-      font-size: clamp(1.5rem, 4vw, 2.8rem);
-      font-weight: 900;
-      letter-spacing: 0.05em;
-    }
-
-    .team-sub {
-      font-size: 0.85rem;
-      opacity: 0.6;
-      letter-spacing: 0.08em;
-    }
-
-    .iasa .team-name { color: #60a5fa; }
-    .sasa .team-name { color: #f472b6; }
-
-    .vs-badge {
-      font-size: clamp(1.8rem, 5vw, 3.5rem);
-      font-weight: 900;
-      color: #fbbf24;
-      text-shadow: 0 0 30px #fbbf2488;
-    }
-
-    .hero-desc {
-      font-size: 1.1rem;
-      opacity: 0.7;
-      max-width: 500px;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-    }
+    .meta-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+    .meta-item strong { color: #fff; font-weight: 700; }
 
     .cta-btn {
+      position: relative;
       background: linear-gradient(135deg, #7c3aed, #a78bfa);
       color: #fff;
       border: none;
@@ -120,134 +141,204 @@
       text-decoration: none;
       display: inline-block;
     }
+    .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px #7c3aed44; }
 
-    .cta-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px #7c3aed55;
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
     }
-
-    /* Info Cards */
-    .info-section {
-      padding: 5rem 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
     .section-title {
-      text-align: center;
-      font-size: 2rem;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
       font-weight: 800;
-      margin-bottom: 3rem;
-      color: #a78bfa;
+      margin-bottom: 2.8rem;
     }
+    .section-title.center { text-align: center; }
 
-    .cards {
+    /* OVERVIEW */
+    .overview-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1.2rem;
     }
-
-    .card {
-      background: #ffffff08;
-      border: 1px solid #ffffff15;
+    .overview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 1.2rem;
-      padding: 2rem;
+      padding: 1.8rem 1.4rem;
       text-align: center;
       transition: transform 0.2s, background 0.2s;
     }
+    .overview-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.08); }
+    .ov-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+    .ov-label { font-size: 0.7rem; opacity: 0.4; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .ov-value { font-size: 1.05rem; font-weight: 700; line-height: 1.55; }
 
-    .card:hover {
-      transform: translateY(-5px);
-      background: #ffffff12;
+    /* TIMELINE */
+    .timeline-section { background: rgba(255,255,255,0.02); }
+    .timeline { position: relative; padding-left: 1.8rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.4rem; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent) 0%, transparent 100%);
     }
-
-    .card-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
+    .tl-item { position: relative; margin-bottom: 1.6rem; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -2.3rem; top: 0.38rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent);
     }
+    .tl-item.highlight::before { background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+    .tl-time { font-size: 0.75rem; color: var(--accent); font-weight: 700; margin-bottom: 0.2rem; letter-spacing: 0.05em; }
+    .tl-item.highlight .tl-time { color: var(--gold); }
+    .tl-event { font-size: 1rem; font-weight: 700; }
+    .tl-venue { font-size: 0.78rem; opacity: 0.45; margin-top: 0.2rem; }
 
-    .card-label {
-      font-size: 0.8rem;
-      opacity: 0.5;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-value {
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    /* Teams Section */
-    .teams-section {
-      padding: 5rem 2rem;
-      background: #ffffff04;
-    }
-
-    .teams-grid {
+    /* PROGRAMS */
+    .programs-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      max-width: 800px;
-      margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
     }
-
-    .team-card {
+    .prog-card {
       border-radius: 1.5rem;
-      padding: 2.5rem;
-      text-align: center;
+      padding: 2rem 1.8rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: transform 0.25s;
+    }
+    .prog-card:hover { transform: translateY(-6px); }
+    .prog-card.golden { border-color: rgba(251,191,36,0.3); background: linear-gradient(145deg, rgba(251,191,36,0.07), rgba(255,255,255,0.03)); }
+    .prog-card.rumi   { border-color: rgba(96,165,250,0.3);  background: linear-gradient(145deg, rgba(96,165,250,0.07), rgba(255,255,255,0.03)); }
+    .prog-card.showdown { border-color: rgba(244,114,182,0.35); background: linear-gradient(145deg, rgba(244,114,182,0.07), rgba(255,255,255,0.03)); }
+
+    .prog-icon { font-size: 2.4rem; margin-bottom: 0.9rem; }
+    .prog-round {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+    .golden  .prog-round { background: rgba(251,191,36,0.14); color: var(--gold); }
+    .rumi    .prog-round { background: rgba(96,165,250,0.14); color: var(--iasa); }
+    .showdown .prog-round { background: rgba(244,114,182,0.14); color: var(--sasa); }
+
+    .prog-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.7rem; }
+    .prog-desc { font-size: 0.87rem; opacity: 0.62; line-height: 1.75; margin-bottom: 1.2rem; }
+    .prog-list { list-style: none; }
+    .prog-list li {
+      font-size: 0.82rem;
+      opacity: 0.58;
+      padding: 0.32rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+    }
+    .prog-list li::before { content: '▸'; flex-shrink: 0; opacity: 0.7; }
+
+    .booth-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .booth-tag {
+      background: rgba(96,165,250,0.1);
+      border: 1px solid rgba(96,165,250,0.2);
+      color: var(--iasa);
+      font-size: 0.7rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
     }
 
-    .team-card.iasa-card {
-      background: linear-gradient(135deg, #1e3a5f, #1e40af22);
-      border: 2px solid #60a5fa44;
+    /* TEAMS */
+    .teams-section { background: rgba(255,255,255,0.02); }
+    .teams-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .team-card { border-radius: 1.5rem; padding: 2.5rem; text-align: center; }
+    .team-card.iasa-card { background: linear-gradient(135deg, rgba(30,58,95,0.6), rgba(30,64,175,0.08)); border: 2px solid rgba(96,165,250,0.3); }
+    .team-card.sasa-card { background: linear-gradient(135deg, rgba(95,30,58,0.6), rgba(190,24,93,0.08)); border: 2px solid rgba(244,114,182,0.3); }
+    .team-card h3 { font-size: 2.6rem; font-weight: 900; margin-bottom: 0.3rem; }
+    .iasa-card h3 { color: var(--iasa); }
+    .sasa-card h3 { color: var(--sasa); }
+    .school-name { font-size: 0.78rem; opacity: 0.45; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .team-card p { opacity: 0.62; font-size: 0.86rem; line-height: 1.75; }
+    .team-role {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
     }
+    .iasa-card .team-role { background: rgba(96,165,250,0.14); color: var(--iasa); }
+    .sasa-card .team-role { background: rgba(244,114,182,0.14); color: var(--sasa); }
 
-    .team-card.sasa-card {
-      background: linear-gradient(135deg, #5f1e3a, #be185d22);
-      border: 2px solid #f472b644;
+    /* PURPOSES */
+    .purposes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1.2rem;
     }
-
-    .team-card h3 {
-      font-size: 2rem;
-      font-weight: 900;
-      margin-bottom: 0.3rem;
+    .purpose-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      padding: 1.8rem;
+      transition: transform 0.2s;
     }
+    .purpose-card:hover { transform: translateY(-4px); }
+    .purpose-icon { font-size: 1.9rem; margin-bottom: 0.8rem; }
+    .purpose-text { font-size: 0.86rem; opacity: 0.65; line-height: 1.75; }
 
-    .iasa-card h3 { color: #60a5fa; }
-    .sasa-card h3 { color: #f472b6; }
-
-    .team-card p {
-      opacity: 0.7;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-top: 0.8rem;
-    }
-
-    /* Footer */
+    /* FOOTER */
     footer {
       text-align: center;
       padding: 3rem 2rem;
-      opacity: 0.4;
-      font-size: 0.85rem;
-      border-top: 1px solid #ffffff10;
+      opacity: 0.32;
+      font-size: 0.82rem;
+      line-height: 1.8;
+      border-top: 1px solid var(--border);
     }
 
     @media (max-width: 600px) {
-      .teams-grid {
-        grid-template-columns: 1fr;
-      }
+      .teams-grid { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+      .hero-meta { gap: 1rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Hero -->
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">수학교류전 2026</div>
+    <ul class="nav-links">
+      <li><a href="#overview">행사 개요</a></li>
+      <li><a href="#schedule">일정</a></li>
+      <li><a href="#programs">프로그램</a></li>
+      <li><a href="#teams">참가 학교</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
   <section class="hero">
-    <div class="badge">⚡ 수학 교류전 공식 홈페이지</div>
-    <h1>수학 교류전</h1>
+    <div class="hero-badge">제5회 공식 홈페이지</div>
+    <div class="hero-subtitle">수학으로 하나 되는</div>
+    <h1>과학예술영재학교<br/>수학교류전</h1>
+    <div class="hero-edition">THE 5th MATH EXCHANGE · 2026</div>
 
     <div class="vs-section">
       <div class="team iasa">
@@ -261,60 +352,218 @@
       </div>
     </div>
 
-    <p class="hero-desc">
-      대한민국 최고의 수학 영재들이 한자리에 모입니다.<br />
-      두 학교의 자존심을 건 치열한 수학 대결!
-    </p>
+    <div class="hero-meta">
+      <div class="meta-item">📅 <strong>2026년 9월 12일 (토)</strong></div>
+      <div class="meta-item">🕚 <strong>11:00 ~ 18:40</strong></div>
+      <div class="meta-item">📍 <strong>인천과학예술영재학교</strong></div>
+    </div>
 
-    <a href="#info" class="cta-btn">행사 정보 보기</a>
+    <a href="#overview" class="cta-btn">행사 정보 보기 ↓</a>
   </section>
 
-  <!-- Info Cards -->
-  <section class="info-section" id="info">
-    <h2 class="section-title">행사 개요</h2>
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon">🏟️</div>
-        <div class="card-label">개최지</div>
-        <div class="card-value">상암<br />월드컵 경기장</div>
-      </div>
-      <div class="card">
-        <div class="card-icon">👥</div>
-        <div class="card-label">참가 인원</div>
-        <div class="card-value">전국<br />50만 명</div>
-      </div>
-      <div class="card">
-        <div class="card-icon">🏆</div>
-        <div class="card-label">대회 형식</div>
-        <div class="card-value">학교 간<br />수학 대결</div>
-      </div>
-      <div class="card">
-        <div class="card-icon">✏️</div>
-        <div class="card-label">종목</div>
-        <div class="card-value">수학<br />교류전</div>
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="container">
+      <div class="section-label">행사 개요</div>
+      <div class="section-title">Event Overview</div>
+      <div class="overview-grid">
+        <div class="overview-card">
+          <div class="ov-icon">📅</div>
+          <div class="ov-label">일시</div>
+          <div class="ov-value">2026. 9. 12 (토)<br/>11:00 ~ 18:40</div>
+        </div>
+        <div class="overview-card">
+          <div class="ov-icon">📍</div>
+          <div class="ov-label">장소</div>
+          <div class="ov-value">아리솔 · 어울짐<br/>수학교과실</div>
+        </div>
+        <div class="overview-card">
+          <div class="ov-icon">🏆</div>
+          <div class="ov-label">진행</div>
+          <div class="ov-value">수학교류전<br/>준비위원회</div>
+        </div>
+        <div class="overview-card">
+          <div class="ov-icon">🎮</div>
+          <div class="ov-label">프로그램</div>
+          <div class="ov-value">골든벨 · 루미큐브<br/>MATH SHOWDOWN</div>
+        </div>
+        <div class="overview-card">
+          <div class="ov-icon">💰</div>
+          <div class="ov-label">총 예산</div>
+          <div class="ov-value">9,000,000원</div>
+        </div>
+        <div class="overview-card">
+          <div class="ov-icon">🎁</div>
+          <div class="ov-label">시상</div>
+          <div class="ov-value">프로그램별 시상<br/>전원 기념품 제공</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Teams -->
-  <section class="teams-section">
-    <h2 class="section-title" style="text-align:center; font-size:2rem; font-weight:800; color:#a78bfa; margin-bottom:3rem;">참가 학교</h2>
-    <div class="teams-grid">
-      <div class="team-card iasa-card">
-        <h3>IASA</h3>
-        <div style="font-size:0.8rem; opacity:0.5; letter-spacing:0.1em;">인천과학예술영재학교</div>
-        <p>인천에 위치한 과학예술 영재학교.<br />수학 분야 최강의 실력을 자랑하는 강팀.</p>
+  <!-- SCHEDULE -->
+  <section id="schedule" class="timeline-section">
+    <div class="container">
+      <div class="section-label">행사 일정</div>
+      <div class="section-title">Schedule</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">10:50 – 11:00</div>
+          <div class="tl-event">등록</div>
+          <div class="tl-venue">📍 아리솔</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:00 – 11:20</div>
+          <div class="tl-event">개회식</div>
+          <div class="tl-venue">📍 아리솔</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:20 – 12:00</div>
+          <div class="tl-event">연구 활동 발표 및 동아리 활동 교류</div>
+          <div class="tl-venue">📍 아리솔</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00 – 13:00</div>
+          <div class="tl-event">점심시간</div>
+          <div class="tl-venue">📍 교내 식당</div>
+        </div>
+        <div class="tl-item highlight">
+          <div class="tl-time">13:00 – 14:20</div>
+          <div class="tl-event">🔔 협동 골든벨</div>
+          <div class="tl-venue">📍 어울짐</div>
+        </div>
+        <div class="tl-item highlight">
+          <div class="tl-time">14:20 – 15:40</div>
+          <div class="tl-event">🎲 협동 루미큐브</div>
+          <div class="tl-venue">📍 수학교실</div>
+        </div>
+        <div class="tl-item highlight">
+          <div class="tl-time">15:40 – 17:00</div>
+          <div class="tl-event">⚡ MATH SHOWDOWN</div>
+          <div class="tl-venue">📍 아리솔</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:00 – 17:30</div>
+          <div class="tl-event">시상 및 폐회식</div>
+          <div class="tl-venue">📍 아리솔</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18:00 – 19:00</div>
+          <div class="tl-event">저녁 시간</div>
+          <div class="tl-venue">📍 교내 식당</div>
+        </div>
       </div>
-      <div class="team-card sasa-card">
-        <h3>SASA</h3>
-        <div style="font-size:0.8rem; opacity:0.5; letter-spacing:0.1em;">세종과학예술영재학교</div>
-        <p>세종에 위치한 과학예술 영재학교.<br />탄탄한 수학 실력으로 무장한 강력한 도전자.</p>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="container">
+      <div class="section-label">경기 프로그램</div>
+      <div class="section-title">Programs</div>
+      <div class="programs-grid">
+
+        <div class="prog-card golden">
+          <div class="prog-icon">🔔</div>
+          <span class="prog-round">Round 1</span>
+          <div class="prog-title">협동 골든벨</div>
+          <div class="prog-desc">인과영·세과영 학생이 섞인 4인 혼합팀으로 협동심과 문제 해결 능력을 겨루는 프로그램입니다.</div>
+          <ul class="prog-list">
+            <li>팀 구성: 인과영 1·2학년 + 세과영 1·2학년 각 1명 (4인 1팀)</li>
+            <li>문제 유형: 상식 · 문제해결 · 창의 문제 3종류</li>
+            <li>예선 1차 → 패자부활전 → 예선 2차 → 본선</li>
+            <li>본선 5문제, 맞힌 개수로 최종 순위 결정</li>
+          </ul>
+        </div>
+
+        <div class="prog-card rumi">
+          <div class="prog-icon">🎲</div>
+          <span class="prog-round">Round 2</span>
+          <div class="prog-title">협동 루미큐브</div>
+          <div class="prog-desc">숫자 타일 조합 보드게임에 수학 부스 미션을 더해 타일을 모으는 전략적 프로그램입니다.</div>
+          <ul class="prog-list">
+            <li>4명 1팀, 총 4팀이 동시에 대결</li>
+            <li>시작 시 무작위 타일 7개 → 부스 미션 성공 시 추가 획득</li>
+            <li>내려놓은 타일 개수로 최종 점수 결정</li>
+          </ul>
+          <div class="booth-tags">
+            <span class="booth-tag">수학 릴레이 퀴즈</span>
+            <span class="booth-tag">연산 눈치 게임</span>
+            <span class="booth-tag">같은 숫자 찾기</span>
+            <span class="booth-tag">한붓그리기</span>
+            <span class="booth-tag">암호 풀기</span>
+            <span class="booth-tag">아인슈타인 퍼즐</span>
+          </div>
+        </div>
+
+        <div class="prog-card showdown">
+          <div class="prog-icon">⚡</div>
+          <span class="prog-round">FINAL</span>
+          <div class="prog-title">MATH SHOWDOWN</div>
+          <div class="prog-desc">두 학교 대표 7인이 1:1 수학 대결을 펼치는 클라이맥스. 승리 학교가 깃발을 1년간 보관합니다.</div>
+          <ul class="prog-list">
+            <li>각 학교 대표 7인 (1학년 3명 + 2학년 4명)</li>
+            <li>등장곡과 함께 무대 입장, 1:1 문제 대결</li>
+            <li>문제당 풀이 시간 5분 / 오답 시 30초 페널티</li>
+            <li>먼저 정답을 맞힌 선수가 해당 라운드 승리</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAMS -->
+  <section id="teams" class="teams-section">
+    <div class="container">
+      <div class="section-label">참가 학교</div>
+      <div class="section-title center">Schools</div>
+      <div class="teams-grid">
+        <div class="team-card iasa-card">
+          <h3>IASA</h3>
+          <div class="school-name">인천과학예술영재학교</div>
+          <p>2026년 행사 주최교.<br/>수학교류전 준비위원회를 구성해 행사 전반을 학생 주도로 기획하고 운영합니다.</p>
+          <span class="team-role">2026 주최교</span>
+        </div>
+        <div class="team-card sasa-card">
+          <h3>SASA</h3>
+          <div class="school-name">세종과학예술영재학교</div>
+          <p>매년 교대로 행사를 주최하는 든든한 파트너.<br/>탄탄한 수학 실력으로 무장한 강력한 도전자.</p>
+          <span class="team-role">2026 참가교</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PURPOSES -->
+  <section id="purposes">
+    <div class="container">
+      <div class="section-label">운영 목적</div>
+      <div class="section-title">Why We Do This</div>
+      <div class="purposes-grid">
+        <div class="purpose-card">
+          <div class="purpose-icon">🤝</div>
+          <div class="purpose-text">두 학교 간의 우정을 돈독히 하고 수학적 지식과 경험을 나누며 협력적 발전을 도모합니다.</div>
+        </div>
+        <div class="purpose-card">
+          <div class="purpose-icon">💡</div>
+          <div class="purpose-text">다양한 수학 관련 교류와 체험 활동을 통해 수학에 대한 긍정적 인식을 함양합니다.</div>
+        </div>
+        <div class="purpose-card">
+          <div class="purpose-icon">🧠</div>
+          <div class="purpose-text">수학적 사고력, 창의적 문제 해결 능력 및 수학 학력 향상에 기여합니다.</div>
+        </div>
+        <div class="purpose-card">
+          <div class="purpose-icon">🌱</div>
+          <div class="purpose-text">타인을 이해하고 배려할 수 있는 공동체 역량을 함양합니다.</div>
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 수학 교류전 (비)공식 홈페이지 | IASA vs SASA</p>
+    <p>© 2026 제5회 과학예술영재학교 수학교류전 공식 홈페이지</p>
+    <p>주최: 인천과학예술영재학교 수학과 · 수학교류전 준비위원회</p>
   </footer>
 
 </body>
