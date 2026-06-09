@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수학 교류전 | IASA vs SASA</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0a0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a0f 70%);
+      position: relative;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #ff6b35, #f7c59f);
+      color: #0a0a0f;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 30%, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .vs-section {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin: 2.5rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .team-name {
+      font-size: clamp(1.5rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .team-sub {
+      font-size: 0.85rem;
+      opacity: 0.6;
+      letter-spacing: 0.08em;
+    }
+
+    .iasa .team-name { color: #60a5fa; }
+    .sasa .team-name { color: #f472b6; }
+
+    .vs-badge {
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #fbbf24;
+      text-shadow: 0 0 30px #fbbf2488;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      opacity: 0.7;
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px #7c3aed55;
+    }
+
+    /* Info Cards */
+    .info-section {
+      padding: 5rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      color: #a78bfa;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff08;
+      border: 1px solid #ffffff15;
+      border-radius: 1.2rem;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: #ffffff12;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      opacity: 0.5;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* Teams Section */
+    .teams-section {
+      padding: 5rem 2rem;
+      background: #ffffff04;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .team-card.iasa-card {
+      background: linear-gradient(135deg, #1e3a5f, #1e40af22);
+      border: 2px solid #60a5fa44;
+    }
+
+    .team-card.sasa-card {
+      background: linear-gradient(135deg, #5f1e3a, #be185d22);
+      border: 2px solid #f472b644;
+    }
+
+    .team-card h3 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.3rem;
+    }
+
+    .iasa-card h3 { color: #60a5fa; }
+    .sasa-card h3 { color: #f472b6; }
+
+    .team-card p {
+      opacity: 0.7;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-top: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      opacity: 0.4;
+      font-size: 0.85rem;
+      border-top: 1px solid #ffffff10;
+    }
+
+    @media (max-width: 600px) {
+      .teams-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">⚡ 수학 교류전 공식 홈페이지</div>
+    <h1>수학 교류전</h1>
+
+    <div class="vs-section">
+      <div class="team iasa">
+        <span class="team-name">IASA</span>
+        <span class="team-sub">인천과학예술영재학교</span>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="team sasa">
+        <span class="team-name">SASA</span>
+        <span class="team-sub">세종과학예술영재학교</span>
+      </div>
+    </div>
+
+    <p class="hero-desc">
+      대한민국 최고의 수학 영재들이 한자리에 모입니다.<br />
+      두 학교의 자존심을 건 치열한 수학 대결!
+    </p>
+
+    <a href="#info" class="cta-btn">행사 정보 보기</a>
+  </section>
+
+  <!-- Info Cards -->
+  <section class="info-section" id="info">
+    <h2 class="section-title">행사 개요</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🏟️</div>
+        <div class="card-label">개최지</div>
+        <div class="card-value">상암<br />월드컵 경기장</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <div class="card-label">참가 인원</div>
+        <div class="card-value">전국<br />50만 명</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <div class="card-label">대회 형식</div>
+        <div class="card-value">학교 간<br />수학 대결</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">✏️</div>
+        <div class="card-label">종목</div>
+        <div class="card-value">수학<br />교류전</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teams -->
+  <section class="teams-section">
+    <h2 class="section-title" style="text-align:center; font-size:2rem; font-weight:800; color:#a78bfa; margin-bottom:3rem;">참가 학교</h2>
+    <div class="teams-grid">
+      <div class="team-card iasa-card">
+        <h3>IASA</h3>
+        <div style="font-size:0.8rem; opacity:0.5; letter-spacing:0.1em;">인천과학예술영재학교</div>
+        <p>인천에 위치한 과학예술 영재학교.<br />수학 분야 최강의 실력을 자랑하는 강팀.</p>
+      </div>
+      <div class="team-card sasa-card">
+        <h3>SASA</h3>
+        <div style="font-size:0.8rem; opacity:0.5; letter-spacing:0.1em;">세종과학예술영재학교</div>
+        <p>세종에 위치한 과학예술 영재학교.<br />탄탄한 수학 실력으로 무장한 강력한 도전자.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 수학 교류전 (비)공식 홈페이지 | IASA vs SASA</p>
+  </footer>
+
+</body>
+</html>
